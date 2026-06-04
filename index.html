@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#0B0F1A">
+<title>Evaluación Cognitiva Terman · ILATACC</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{
+  --bg:#0B0F1A;--panel:#111827;--card:#161E2E;--border:#1F2D42;
+  --text:#EDE8DE;--muted:#6B7A90;--gold:#C8A84B;--gold-dim:rgba(200,168,75,.13);
+  --red:#D47070;--green:#6EC86E;
+  --serif:'Playfair Display',Georgia,serif;
+  --sans:'DM Sans',-apple-system,'Segoe UI',sans-serif;
+  --mono:'JetBrains Mono','Courier New',monospace;
+}
+html,body{min-height:100%;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.6}
+#app{max-width:640px;margin:0 auto;padding:1.75rem 1.25rem 3rem}
+.logo-img{height:46px;width:auto;display:block;margin-bottom:1.4rem}
+.logo-img.sm{height:34px;margin-bottom:.75rem}
+.phase-tag{display:inline-block;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:.35rem}
+h1{font-family:var(--serif);font-size:2.2rem;font-weight:700;line-height:1.15;color:var(--text);margin-bottom:.5rem}
+h2{font-family:var(--serif);font-size:1.75rem;font-weight:400;color:var(--text);margin-bottom:.4rem}
+p{color:#B4AEAA;line-height:1.75}
+hr{border:none;border-top:1px solid var(--border);margin:1.6rem 0}
+.field{margin-bottom:1.3rem}
+.field label{display:block;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:.4rem}
+.field input{width:100%;background:transparent;border:none;border-bottom:1px solid var(--border);color:var(--text);font-size:1.05rem;padding:.45rem 0;font-family:var(--sans);outline:none;transition:border-color .2s}
+.field input:focus{border-bottom-color:var(--gold)}
+.field-note{font-size:.7rem;color:var(--muted);margin-top:.3rem}
+.btn{display:inline-block;background:transparent;border:1px solid var(--gold);color:var(--gold);font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;padding:.85rem 2.4rem;cursor:pointer;font-family:var(--sans);font-weight:500;transition:background .18s,transform .12s;user-select:none}
+.btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.25;cursor:default}
+.btn-ghost{border-color:var(--border);color:var(--muted)}
+.btn-row{display:flex;gap:.75rem;align-items:center;flex-wrap:wrap;margin-top:1.2rem}
+.privacy-box{background:#0C1320;border:1px solid var(--border);border-left:3px solid var(--gold);border-radius:0 4px 4px 0;padding:.9rem 1.1rem;margin:1.4rem 0}
+.privacy-box p{font-size:.8rem;color:#8E98A8;line-height:1.7}
+.privacy-box strong{color:var(--gold)}
+
+/* ── TIMER BAR ─────────────────────────────── */
+.timer-shell{height:4px;background:var(--border);border-radius:2px;overflow:hidden;margin-bottom:.85rem}
+#t-bar{height:100%;background:var(--gold);border-radius:2px;transition:background .5s}
+.timer-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:.4rem}
+.timer-label{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+#t-txt{font-family:var(--mono);font-size:.85rem;font-weight:500;color:var(--gold);min-width:36px;text-align:right}
+#t-txt.urgent{color:var(--red)!important}
+
+/* ── TEST ──────────────────────────────────── */
+.item-wrap{animation:fadeUp .18s ease forwards}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.sec-badge{display:inline-flex;align-items:center;gap:.4rem;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:.6rem}
+.sec-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.item-num{font-size:.7rem;color:var(--muted);margin-bottom:.5rem}
+.item-card{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:1.3rem 1.2rem;margin-bottom:1.2rem;min-height:80px}
+.item-text{font-family:var(--serif);font-size:1.15rem;line-height:1.55;color:var(--text)}
+.item-text .series{font-family:var(--mono);font-size:1.2rem;font-weight:500;color:var(--gold);letter-spacing:.08em}
+
+/* ── OPTION BUTTONS ────────────────────────── */
+.opts-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:.25rem}
+.opts-stack{display:flex;flex-direction:column;gap:8px;margin-top:.25rem}
+.opt-btn{background:var(--panel);border:1.5px solid var(--border);color:var(--text);font-family:var(--sans);font-size:.9rem;line-height:1.4;padding:.75rem .9rem;cursor:pointer;border-radius:6px;transition:border-color .12s,background .12s,transform .1s;text-align:left;user-select:none;width:100%}
+.opt-btn .opt-lbl{font-weight:600;color:var(--gold);margin-right:.4rem;font-size:.85rem}
+.opt-btn:active{transform:scale(.97)}
+.opt-btn.picked{background:var(--gold-dim);border-color:var(--gold);color:var(--text)}
+
+/* ── SECTION INTRO ─────────────────────────── */
+.sec-intro-card{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:1.3rem 1.25rem;margin:1.2rem 0}
+.sec-meta-row{display:flex;gap:1.5rem;margin-top:.75rem}
+.sec-meta{font-size:.8rem;color:var(--muted)}
+.sec-meta strong{color:var(--text)}
+.warn-box{background:#12110A;border:1px solid #3A2E10;border-radius:4px;padding:.75rem 1rem;margin:1rem 0;font-size:.8rem;color:#C8A84B;line-height:1.65}
+
+/* ── PROGRESS ──────────────────────────────── */
+.global-prog{display:flex;gap:4px;margin-bottom:1.1rem}
+.prog-seg{flex:1;height:4px;border-radius:2px;background:var(--border);transition:background .3s}
+.prog-seg.done{background:var(--gold)}
+.prog-seg.active{background:var(--gold-dim)}
+
+/* ── CONFIRM ───────────────────────────────── */
+.confirm-box{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:1.2rem 1.25rem;margin:1.3rem 0}
+.crow{display:flex;gap:.6rem;margin-bottom:.35rem;font-size:.87rem}
+.clabel{color:var(--muted);min-width:90px;flex-shrink:0}
+.cval{color:var(--text);font-weight:500}
+
+/* ── SENDING/GRACIAS ───────────────────────── */
+.center-screen{text-align:center;padding:2.5rem .5rem}
+.spinner{width:48px;height:48px;border:3px solid var(--border);border-top-color:var(--gold);border-radius:50%;animation:spin 1s linear infinite;margin:0 auto 1.5rem}
+@keyframes spin{to{transform:rotate(360deg)}}
+.big-check{font-size:3rem;color:var(--gold);margin-bottom:1rem;line-height:1}
+
+/* ── RESPONSIVE ────────────────────────────── */
+@media(max-width:400px){
+  .item-text{font-size:1.05rem}.opt-btn{font-size:.85rem}
+  h1{font-size:1.85rem}.opts-grid{grid-template-columns:1fr}
+}
+@media print{.btn,.btn-row,.no-print{display:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+// ─── CONFIG ────────────────────────────────────────────────────────────────
+var EJS_PK  = 'Lmtl-IyYjls4Q2hmf';
+var EJS_SVC = 'service_wjmqceq';
+var EJS_TPL = 'template_j3n2s9o';
+var EVAL_PIN = '2026'; // Cambiar antes de publicar — solo personal ILATACC
+// ──────────────────────────────────────────────────────────────────────────
+
+var LOGO = 'data:image/png;base64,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';
+
+// ─── SECCIONES (6 subsecciones cronometradas) ──────────────────────────────
+var SECTIONS = [
+  {name:'Series Numéricas',  desc:'Selecciona el número que continúa la serie.',                         color:'#E07840', time:180, start:0,  count:8},
+  {name:'Analogías Verbales',desc:'Elige la palabra que mejor completa la analogía.',                    color:'#1E6EFF', time:180, start:8,  count:8},
+  {name:'Clasificación',     desc:'Identifica el elemento que NO pertenece al grupo.',                   color:'#00D4A8', time:120, start:16, count:6},
+  {name:'Aritmética',        desc:'Resuelve el problema y selecciona la respuesta correcta.',             color:'#FF3D1A', time:180, start:22, count:6},
+  {name:'Vocabulario',       desc:'Selecciona el sinónimo o significado correcto de la palabra.',         color:'#C840F0', time:120, start:28, count:8},
+  {name:'Razonamiento',      desc:'Lee el planteamiento y elige la conclusión lógicamente correcta.',     color:'#FFE500', time:180, start:36, count:6}
+];
+
+// ─── 42 ÍTEMS ORIGINALES (basados en el modelo Terman) ─────────────────────
+// correct = índice de la opción correcta (0-3)
+var ITEMS = [
+  // SECCIÓN 1 — Series Numéricas (ítems 0-7)
+  {text:'2, 4, 6, 8, __',              opts:['9','10','11','12'],       c:1},
+  {text:'3, 6, 9, 12, __',             opts:['13','14','15','16'],      c:2},
+  {text:'1, 4, 9, 16, __',             opts:['20','25','24','22'],      c:1},
+  {text:'2, 6, 18, 54, __',            opts:['108','162','100','72'],   c:1},
+  {text:'100, 90, 81, 73, __',         opts:['64','66','68','70'],      c:1},
+  {text:'1, 1, 2, 3, 5, 8, __',        opts:['11','12','13','14'],      c:2},
+  {text:'3, 5, 9, 15, 23, __',         opts:['30','31','33','35'],      c:2},
+  {text:'2, 3, 5, 8, 12, 17, __',      opts:['22','23','24','25'],      c:1},
+  // SECCIÓN 2 — Analogías Verbales (ítems 8-15)
+  {text:'Pincel : Pintor = __ : Director de cine',                opts:['Cámara','Película','Actor','Guion'],              c:0},
+  {text:'Libro : Biblioteca = Película : __',                     opts:['Estudio','Filmoteca','Pantalla','Cine'],          c:1},
+  {text:'Frío : Calor = Oscuridad : __',                          opts:['Noche','Sombra','Luz','Color'],                   c:2},
+  {text:'Partitura : Compositor = Guion : __',                    opts:['Actor','Director','Guionista','Productor'],       c:2},
+  {text:'Silencio : Ruido = Estatismo : __',                      opts:['Movimiento','Velocidad','Tiempo','Espacio'],      c:0},
+  {text:'Manzana : Fruta = Cine : __',                            opts:['Televisión','Arte','Entretenimiento','Imagen'],   c:1},
+  {text:'Bisturí : Cirujano = Cámara : __',                       opts:['Técnico','Camarógrafo','Director','Productor'],   c:1},
+  {text:'Capítulo : Novela = Escena : __',                        opts:['Guion','Película','Plano','Secuencia'],           c:1},
+  // SECCIÓN 3 — Clasificación (ítems 16-21)
+  {text:'¿Cuál NO pertenece al grupo?',  opts:['Drama','Comedia','Encuadre','Terror'],          c:2},
+  {text:'¿Cuál NO pertenece al grupo?',  opts:['Guionista','Director','Espectador','Editor'],   c:2},
+  {text:'¿Cuál NO pertenece al grupo?',  opts:['Plano','Secuencia','Color','Toma'],             c:2},
+  {text:'¿Cuál NO pertenece al grupo?',  opts:['Cámara','Micrófono','Actuación','Trípode'],     c:2},
+  {text:'¿Cuál NO pertenece al grupo?',  opts:['Spielberg','Kurosawa','Da Vinci','Scorsese'],   c:2},
+  {text:'¿Cuál NO pertenece al grupo?',  opts:['Rojo','Triangular','Verde','Amarillo'],         c:1},
+  // SECCIÓN 4 — Aritmética (ítems 22-27)
+  {text:'Un rodaje tiene 24 días. Ya completaron 3/8 del tiempo. ¿Cuántos días quedan?',
+   opts:['9 días','12 días','15 días','8 días'], c:2},
+  {text:'Presupuesto: $180,000. Se gastó 2/5 en equipo y 1/3 en locaciones. ¿Cuánto queda disponible?',
+   opts:['$52,000','$48,000','$44,000','$40,000'], c:1},
+  {text:'Una película dura 120 minutos. El Acto II representa exactamente el 50%. ¿Cuántos minutos dura el Acto II?',
+   opts:['50 min','60 min','70 min','80 min'], c:1},
+  {text:'Un festival proyecta 5 películas diarias durante 8 días, excepto el último día que solo proyecta 3. ¿Cuántas películas en total?',
+   opts:['38','40','43','35'], c:0},
+  {text:'Un guion tiene 90 páginas. Se escriben 15 páginas por semana. ¿En cuántas semanas estará terminado?',
+   opts:['5','6','7','8'], c:1},
+  {text:'Un cortometraje de 15 minutos se editó el doble de su duración por versión. Se hicieron 3 versiones. ¿Cuántas horas de edición en total?',
+   opts:['1.5 hr','2 hr','2.5 hr','3 hr'], c:0},
+  // SECCIÓN 5 — Vocabulario (ítems 28-35)
+  {text:'PRAGMÁTICO',   opts:['Impulsivo','Práctico','Teórico','Creativo'],             c:1},
+  {text:'EFÍMERO',      opts:['Permanente','Transitorio','Repetitivo','Abstracto'],     c:1},
+  {text:'VEROSÍMIL',    opts:['Imposible','Exagerado','Creíble','Fantástico'],          c:2},
+  {text:'PARADIGMA',    opts:['Modelo','Problema','Solución','Excepción'],              c:0},
+  {text:'CONTIGUO',     opts:['Opuesto','Idéntico','Adyacente','Distante'],             c:2},
+  {text:'SUBJETIVO',    opts:['Universal','Personal','Objetivo','Exacto'],              c:1},
+  {text:'INTRÍNSECO',   opts:['Externo','Propio','Adquirido','Superficial'],            c:1},
+  {text:'ANACRÓNICO',   opts:['Moderno','Fuera de época','Tradicional','Innovador'],   c:1},
+  // SECCIÓN 6 — Razonamiento (ítems 36-41)
+  {text:'Si todos los directores necesitan guion, y Juan es director, entonces:',
+   opts:['Juan no necesita guion','Juan puede necesitar guion','Juan necesita guion','Los guiones son exclusivos de directores'], c:2},
+  {text:'María siempre llega puntual. Hoy llegó tarde. Por lo tanto:',
+   opts:['María cambió sus hábitos','Algo inusual pudo haber ocurrido','María ya no es puntual','María mintió'], c:1},
+  {text:'Una película fue premiada en 3 festivales distintos. ¿Qué podemos afirmar con certeza?',
+   opts:['Es la mejor película del año','Tendrá éxito comercial','Fue vista por muchas personas','Al menos un jurado la consideró destacada'], c:3},
+  {text:'Si llueve, el rodaje se pospone. Hoy el rodaje se realizó con normalidad. Por lo tanto:',
+   opts:['Mañana lloverá','No llovió hoy','El director es valiente','El equipo es resistente'], c:1},
+  {text:'"El laberinto" es de autor. Todas las películas de autor son artísticas. Ninguna de autor es comercial. ¿Cuál es verdad?',
+   opts:['Es comercial','Es artística y comercial','Es artística pero no comercial','No es artística'], c:2},
+  {text:'A termina antes que B, B antes que C, C antes que D. ¿Quién termina en penúltimo lugar?',
+   opts:['A','B','C','D'], c:2}
+];
+
+// ─── TIMER ─────────────────────────────────────────────────────────────────
+var TIMER_ID = null;
+var TIME_LEFT = 0;
+var SECTION_TIME = 0;
+
+function startSectionTimer(seconds) {
+  if (TIMER_ID) { clearInterval(TIMER_ID); TIMER_ID = null; }
+  TIME_LEFT = seconds;
+  SECTION_TIME = seconds;
+  updateTimerUI();
+  TIMER_ID = setInterval(function() {
+    TIME_LEFT--;
+    updateTimerUI();
+    if (TIME_LEFT <= 0) {
+      clearInterval(TIMER_ID); TIMER_ID = null;
+      onTimeUp();
+    }
+  }, 1000);
+}
+
+function stopTimer() {
+  if (TIMER_ID) { clearInterval(TIMER_ID); TIMER_ID = null; }
+}
+
+function updateTimerUI() {
+  var bar = document.getElementById('t-bar');
+  var txt = document.getElementById('t-txt');
+  if (bar) {
+    bar.style.width = Math.max(0, TIME_LEFT / SECTION_TIME * 100) + '%';
+    bar.style.background = TIME_LEFT <= 30 ? 'var(--red)' : 'var(--gold)';
+  }
+  if (txt) {
+    var m = Math.floor(TIME_LEFT / 60);
+    var sc = TIME_LEFT % 60;
+    txt.textContent = m + ':' + (sc < 10 ? '0' : '') + sc;
+    txt.className = TIME_LEFT <= 30 ? 'urgent' : '';
+  }
+}
+
+function onTimeUp() {
+  S.advancing = false;
+  advanceSection();
+}
+
+// ─── STATE ─────────────────────────────────────────────────────────────────
+var S = {
+  phase:'intro', name:'', curp:'',
+  section:0, sectionItem:0,
+  responses:new Array(42).fill(null),
+  advancing:false, prevPhase:'gracias'
+};
+
+// ─── SCORING ───────────────────────────────────────────────────────────────
+function computeScores() {
+  return SECTIONS.map(function(sec, si) {
+    var correct = 0;
+    for (var i = 0; i < sec.count; i++) {
+      if (S.responses[sec.start + i] === ITEMS[sec.start + i].c) correct++;
+    }
+    var pct = Math.round(correct / sec.count * 100);
+    return {name:sec.name, correct:correct, total:sec.count, pct:pct, color:sec.color};
+  });
+}
+
+function totalScore(sc) {
+  var correct = sc.reduce(function(a,s){return a+s.correct;}, 0);
+  return Math.round(correct / 42 * 100);
+}
+
+function cogLevel(pct) {
+  if (pct >= 85) return 'Sobresaliente';
+  if (pct >= 70) return 'Avanzado';
+  if (pct >= 55) return 'Sólido';
+  if (pct >= 40) return 'Adecuado';
+  return 'En desarrollo';
+}
+
+function computeIlatacc(sc) {
+  var an = Math.round(sc[0].pct * 0.4 + sc[5].pct * 0.6);
+  var ci = Math.round(sc[1].pct * 0.5 + sc[4].pct * 0.5);
+  var pr = Math.round(sc[3].pct * 0.5 + sc[2].pct * 0.5);
+  return [
+    {attr:'Capacidad Analítica',    score:an, level:cogLevel(an)},
+    {attr:'Curiosidad Intelectual', score:ci, level:cogLevel(ci)},
+    {attr:'Precisión y Rigor',      score:pr, level:cogLevel(pr)}
+  ];
+}
+
+function bar10(s) {
+  var f = Math.round(s / 10), e = 10 - f;
+  return '\u2588'.repeat(Math.max(0,f)) + '\u2591'.repeat(Math.max(0,e));
+}
+
+function buildEmail() {
+  var sc = computeScores();
+  var total = totalScore(sc);
+  var il = computeIlatacc(sc);
+  var fecha = new Date().toLocaleDateString('es-MX',{year:'numeric',month:'long',day:'numeric'});
+  var hora  = new Date().toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit'});
+  var line = '='.repeat(52), dash = '-'.repeat(52);
+  var t = 'EVALUACION COGNITIVA (MODELO TERMAN) \u2014 ILATACC\n' + line + '\n\n';
+  t += 'Aspirante : ' + S.name + '\n';
+  t += 'CURP      : ' + S.curp + '\n';
+  t += 'Fecha     : ' + fecha + '  ' + hora + '\n\n';
+  t += dash + '\nRESULTADO GLOBAL\n' + dash + '\n\n';
+  t += 'Puntaje total  : ' + total + '%\n';
+  t += 'Nivel cognitivo: ' + cogLevel(total) + '\n';
+  t += bar10(total) + '\n\n';
+  t += dash + '\nRESULTADOS POR SECCIÓN\n' + dash + '\n\n';
+  sc.forEach(function(s) {
+    t += s.name + '\n';
+    t += bar10(s.pct) + '  ' + s.correct + '/' + s.total + ' correctas  (' + s.pct + '%)  ' + cogLevel(s.pct) + '\n\n';
+  });
+  t += dash + '\nINTERPRETACION POR SECCIÓN\n' + dash + '\n\n';
+  var interps = [
+    {th:85, txt:'Excelente capacidad para identificar patrones numéricos y relaciones cuantitativas. Habilidad de razonamiento abstracto-matemático sobresaliente.'},
+    {th:85, txt:'Amplio dominio del lenguaje y alta capacidad para establecer relaciones conceptuales. Pensamiento analógico muy desarrollado.'},
+    {th:85, txt:'Sólida capacidad para discriminar categorías y detectar elementos incongruentes en un conjunto. Alto pensamiento categorial.'},
+    {th:85, txt:'Excelente razonamiento cuantitativo aplicado. Capacidad para resolver problemas numéricos en contexto con precisión.'},
+    {th:85, txt:'Vocabulario amplio y alta comprensión léxica. Refleja exposición cultural y hábitos lectores sólidos.'},
+    {th:85, txt:'Pensamiento lógico deductivo e inductivo bien desarrollado. Capacidad para inferir conclusiones válidas a partir de premisas.'}
+  ];
+  var mod_interps = [
+    'Capacidad numérica y de series adecuada. Con práctica deliberada puede mejorar la velocidad de reconocimiento de patrones.',
+    'Vocabulario conceptual funcional. Puede fortalecer la red de relaciones entre conceptos con mayor exposición lectora.',
+    'Capacidad clasificatoria adecuada. Identifica correctamente la mayoría de las incongruencias en los conjuntos evaluados.',
+    'Razonamiento aritmético funcional. Puede beneficiarse de mayor práctica en problemas de aplicación contextual.',
+    'Dominio léxico funcional. Se recomienda ampliar la exposición a vocabulario técnico y humanístico.',
+    'Razonamiento lógico en desarrollo. Puede mejorar con ejercicios de deducción formal y análisis de argumentos.'
+  ];
+  sc.forEach(function(s, i) {
+    t += s.name.toUpperCase() + ' (' + s.pct + '% \u2014 ' + cogLevel(s.pct) + ')\n';
+    t += (s.pct >= 55 ? interps[i].txt : mod_interps[i]) + '\n\n';
+  });
+  t += dash + '\nPERFIL "LA VOZ RESILIENTE" \u2014 Art. 5 Reglamento 2026\n' + dash + '\n\n';
+  il.forEach(function(d) { t += d.attr + ': ' + d.level + ' (' + d.score + '%)\n'; });
+  t += '\nNota: Sensibilidad Art\u00edstica y Disposici\u00f3n Colaborativa son evaluadas\n';
+  t += 'por los instrumentos Big Five y Holland RIASEC, no por este test cognitivo.\n\n';
+  t += dash + '\n';
+  t += 'CONFIDENCIALIDAD: Datos personales sensibles. LFPDPPP 2025.\n';
+  t += 'Instrumento: Evaluaci\u00f3n cognitiva basada en modelo Terman (adaptaci\u00f3n ILATACC).\n';
+  t += 'Los items son originales; no reproducen el instrumento comercial publicado.\n';
+  t += 'Uso exclusivo del \u00e1rea de Psicolog\u00eda con c\u00e9dula profesional.\n';
+  t += 'Derechos ARCO: evaluacion@cinemasters.mx\n';
+  t += 'ILATACC \u2014 Evaluaci\u00f3n Cognitiva \u2014 ' + fecha + '\n';
+  return t;
+}
+
+// ─── HELPERS ───────────────────────────────────────────────────────────────
+function progBar() {
+  return '<div class="global-prog">' +
+    SECTIONS.map(function(sec, i) {
+      var cls = i < S.section ? 'done' : i === S.section ? 'active' : '';
+      return '<div class="prog-seg ' + cls + '" style="' + (i < S.section ? 'background:' + sec.color + '40' : '') + '"></div>';
+    }).join('') + '</div>';
+}
+
+function renderOpts(item) {
+  var isStack = item.opts.some(function(o){return o.length > 22;});
+  var prev = S.responses[SECTIONS[S.section].start + S.sectionItem];
+  var letters = ['A','B','C','D'];
+  var btns = item.opts.map(function(opt, i) {
+    return '<button class="opt-btn' + (prev===i?' picked':'') + '" onclick="selectAnswer(' + i + ')">' +
+      '<span class="opt-lbl">' + letters[i] + ')</span>' + opt + '</button>';
+  }).join('');
+  return '<div class="' + (isStack ? 'opts-stack' : 'opts-grid') + '">' + btns + '</div>';
+}
+
+function isSeriesItem(item) {
+  return /^\d/.test(item.text) && item.text.includes(',');
+}
+
+// ─── SCREENS ───────────────────────────────────────────────────────────────
+function renderIntro() {
+  return '<img src="' + LOGO + '" class="logo-img" alt="ILATACC">'
+    + '<span class="phase-tag">Proceso de Admisión · Licenciatura en Cine</span>'
+    + '<h1>Evaluación Cognitiva</h1>'
+    + '<p style="margin:.5rem 0 1.3rem;font-size:.92rem">Basada en el modelo Terman — 6 secciones cronometradas · 42 preguntas</p>'
+    + '<hr>'
+    + '<p style="font-size:.88rem;margin-bottom:1.2rem">Esta evaluación mide habilidades de razonamiento numérico, verbal y lógico. Cada sección tiene un tiempo límite. Responde con calma pero sin detenerte demasiado en cada pregunta. <strong style="color:var(--text)">No podrás regresar a preguntas anteriores.</strong></p>'
+    + '<div class="field"><label for="inp-name">Nombre completo</label>'
+    + '<input id="inp-name" type="text" autocomplete="off" placeholder="Escribe tu nombre completo" oninput="S.name=this.value;chkStart()"></div>'
+    + '<div class="field"><label for="inp-curp">CURP</label>'
+    + '<input id="inp-curp" type="text" autocomplete="off" maxlength="18" placeholder="18 CARACTERES" style="letter-spacing:.07em;text-transform:uppercase" oninput="S.curp=this.value.toUpperCase();this.value=S.curp;chkStart()">'
+    + '<div class="field-note">Ingresa tu CURP completo (18 caracteres)</div></div>'
+    + '<div class="privacy-box"><p><strong>Aviso de confidencialidad y derechos ARCO.</strong> Evaluación <strong>intransferible y de aplicación única</strong>. Datos personales sensibles bajo resguardo del Protocolo de Evaluación Psicológica de ILATACC, conforme a la <strong>LFPDPPP (2025)</strong>. Derechos ARCO: <strong>evaluacion@cinemasters.mx</strong></p></div>'
+    + '<button id="btn-start" class="btn" disabled onclick="doStart()">Iniciar evaluación →</button>';
+}
+
+function renderSectionIntro() {
+  var sec = SECTIONS[S.section];
+  var m = Math.floor(sec.time / 60), s = sec.time % 60;
+  var timeStr = m + ' min' + (s ? ' ' + s + ' seg' : '');
+  return '<img src="' + LOGO + '" class="logo-img" alt="ILATACC">'
+    + progBar()
+    + '<span class="phase-tag">Sección ' + (S.section + 1) + ' de ' + SECTIONS.length + '</span>'
+    + '<h2>' + sec.name + '</h2>'
+    + '<div class="sec-intro-card">'
+    + '<p style="font-size:.92rem;color:var(--text)">' + sec.desc + '</p>'
+    + '<div class="sec-meta-row">'
+    + '<div class="sec-meta"><strong>' + sec.count + '</strong> preguntas</div>'
+    + '<div class="sec-meta"><strong>' + timeStr + '</strong> disponibles</div>'
+    + '</div></div>'
+    + '<div class="warn-box">⚠ Una vez que inicies, el tiempo corre sin pausa. No podrás regresar a preguntas anteriores ni cambiar una respuesta ya dada. Si el tiempo se agota, la sección concluye automáticamente.</div>'
+    + '<div class="btn-row"><button class="btn" onclick="startSection()">Comenzar sección →</button></div>';
+}
+
+function renderTest() {
+  var sec = SECTIONS[S.section];
+  var globalIdx = sec.start + S.sectionItem;
+  var item = ITEMS[globalIdx];
+  var isVocab = S.section === 4;
+  var isSeries = isSeriesItem(item);
+  var itemTextHtml = isSeries
+    ? '<div class="series">' + item.text + '</div>'
+    : (isVocab
+      ? '<div style="font-size:1.5rem;font-weight:700;letter-spacing:.08em;color:var(--gold);margin-bottom:.4rem">' + item.text + '</div><div style="font-size:.8rem;color:var(--muted)">Selecciona el significado correcto</div>'
+      : '<div style="line-height:1.6">' + item.text + '</div>');
+  return '<div class="item-wrap">'
+    + '<img src="' + LOGO + '" class="logo-img sm" alt="ILATACC">'
+    + progBar()
+    + '<div class="timer-row">'
+    + '<span class="timer-label"><span class="sec-dot" style="background:' + sec.color + ';display:inline-block;margin-right:.4rem"></span>' + sec.name + '</span>'
+    + '<span id="t-txt"></span></div>'
+    + '<div class="timer-shell"><div id="t-bar" style="width:100%"></div></div>'
+    + '<div class="item-num">Pregunta ' + (S.sectionItem + 1) + ' de ' + sec.count + '</div>'
+    + '<div class="item-card">' + itemTextHtml + '</div>'
+    + renderOpts(item)
+    + '</div>';
+}
+
+function renderConfirm() {
+  var sc = computeScores();
+  var total = totalScore(sc);
+  return '<img src="' + LOGO + '" class="logo-img" alt="ILATACC">'
+    + '<span class="phase-tag">Evaluación completada</span>'
+    + '<h2>¿Listo para enviar?</h2>'
+    + '<p style="font-size:.88rem;margin:.5rem 0 1.1rem">Todas las secciones han concluido. Revisa tus datos antes de enviar.</p>'
+    + '<div class="confirm-box">'
+    + '<div class="crow"><span class="clabel">Nombre</span><span class="cval">' + S.name + '</span></div>'
+    + '<div class="crow"><span class="clabel">CURP</span><span class="cval" style="letter-spacing:.05em">' + S.curp + '</span></div>'
+    + '<div class="crow"><span class="clabel">Secciones</span><span class="cval">6 / 6 completadas</span></div>'
+    + '</div>'
+    + '<p style="font-size:.78rem;color:var(--muted);margin-bottom:1.4rem">Los resultados serán enviados de forma confidencial al equipo evaluador. No recibirás copia.</p>'
+    + '<div class="btn-row"><button class="btn" onclick="doSend()">Enviar evaluación →</button></div>';
+}
+
+function renderSending() {
+  return '<div class="center-screen"><div class="spinner"></div>'
+    + '<h2 style="margin-bottom:.5rem">Enviando evaluación…</h2>'
+    + '<p style="font-size:.88rem">Por favor espera, no cierres esta ventana.</p></div>';
+}
+
+function renderGracias() {
+  return '<img src="' + LOGO + '" class="logo-img" alt="ILATACC">'
+    + '<div class="center-screen">'
+    + '<div class="big-check">&#10003;</div>'
+    + '<h2 style="margin-bottom:.7rem">Evaluación enviada</h2>'
+    + '<p style="font-size:.9rem;margin-bottom:.9rem">Tu evaluación cognitiva fue recibida correctamente por el equipo de ILATACC.</p>'
+    + '<p style="font-size:.82rem;color:var(--muted)">Los resultados son confidenciales y serán analizados por el área de Psicología. Por integridad del proceso, no se comparten con el aspirante durante el período de admisión.</p>'
+    + '<p style="font-size:.78rem;color:var(--muted);margin-top:1.4rem">Derechos ARCO: <strong style="color:var(--gold)">evaluacion@cinemasters.mx</strong></p>'
+    + '<hr style="border-color:var(--border);margin:1.5rem 0">'
+    + '<p style="font-size:.65rem;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;margin-bottom:.75rem">— Uso exclusivo del evaluador —</p>'
+    + '<button class="btn btn-ghost" onclick="doNextApplicant()">Siguiente aspirante</button>'
+    + '</div>';
+}
+
+function renderYaEnviada() {
+  var quien = S.name ? 'La evaluación de ' + S.name : 'Esta evaluación';
+  return '<img src="' + LOGO + '" class="logo-img" alt="ILATACC">'
+    + '<div class="center-screen">'
+    + '<div style="font-size:2.6rem;color:var(--gold);margin-bottom:1rem">&#128274;</div>'
+    + '<h2 style="margin-bottom:.7rem">Evaluación ya enviada</h2>'
+    + '<p style="font-size:.9rem;margin-bottom:.7rem">' + quien + ' ya fue completada y enviada al equipo evaluador de ILATACC.</p>'
+    + '<p style="font-size:.82rem;color:var(--muted);margin-bottom:.7rem">Por integridad del proceso psicométrico, esta prueba es <strong style="color:var(--text)">intransferible y de aplicación única</strong>.</p>'
+    + '<p style="font-size:.78rem;color:var(--muted)">Derechos ARCO: <strong style="color:var(--gold)">evaluacion@cinemasters.mx</strong></p>'
+    + '<hr style="border-color:var(--border);margin:1.5rem 0">'
+    + '<p style="font-size:.65rem;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;margin-bottom:.75rem">— Uso exclusivo del evaluador —</p>'
+    + '<button class="btn btn-ghost" onclick="doNextApplicant()">Siguiente aspirante</button>'
+    + '</div>';
+}
+
+function renderPinEntry() {
+  return '<img src="' + LOGO + '" class="logo-img" alt="ILATACC">'
+    + '<span class="phase-tag">Acceso restringido</span>'
+    + '<h2 style="margin-bottom:.5rem">Código de evaluador</h2>'
+    + '<p style="font-size:.88rem;margin-bottom:1.4rem">Ingresa el código para habilitar una nueva evaluación en este dispositivo.</p>'
+    + '<div class="field"><label for="inp-pin">Código</label>'
+    + '<input id="inp-pin" type="password" inputmode="numeric" maxlength="10" autocomplete="off"'
+    + ' placeholder="\u2022\u2022\u2022\u2022" style="font-size:1.4rem;letter-spacing:.25em"'
+    + ' oninput="chkPin()" onkeydown="if(event.key===\'Enter\')doPin()">'
+    + '</div>'
+    + '<div id="pin-err" style="color:var(--red);font-size:.82rem;min-height:1.2rem;margin-bottom:.8rem"></div>'
+    + '<div class="btn-row">'
+    + '<button id="btn-pin" class="btn" disabled onclick="doPin()">Confirmar →</button>'
+    + '<button class="btn btn-ghost" onclick="S.phase=S.prevPhase||\'gracias\';render()">Cancelar</button>'
+    + '</div>';
+}
+
+function renderError(msg) {
+  return '<img src="' + LOGO + '" class="logo-img" alt="ILATACC">'
+    + '<div class="center-screen">'
+    + '<div style="font-size:2.5rem;color:var(--red);margin-bottom:1rem">!</div>'
+    + '<h2 style="margin-bottom:.6rem">Error al enviar</h2>'
+    + '<p style="font-size:.88rem;margin-bottom:.5rem">' + msg + '</p>'
+    + '<p style="font-size:.8rem;color:var(--muted);margin-bottom:1.4rem">Verifica tu conexión a internet e inténtalo de nuevo.</p>'
+    + '<div class="btn-row" style="justify-content:center">'
+    + '<button class="btn" onclick="doSend()">Reintentar →</button>'
+    + '<button class="btn btn-ghost" onclick="S.phase=\'confirm\';render()">Regresar</button>'
+    + '</div></div>';
+}
+
+// ─── ACTIONS ───────────────────────────────────────────────────────────────
+function chkStart() {
+  var btn = document.getElementById('btn-start');
+  if (btn) btn.disabled = !(S.name.trim() && S.curp.trim().length === 18);
+}
+
+function doStart() {
+  S.name = (document.getElementById('inp-name')||{value:S.name}).value.trim() || S.name;
+  S.curp = (document.getElementById('inp-curp')||{value:S.curp}).value.trim() || S.curp;
+  if (!S.name || S.curp.length !== 18) return;
+  var done = false;
+  try { done = !!localStorage.getItem('ilatacc_ter_' + S.curp); } catch(e) {}
+  if (done) { S.phase = 'yaenviada'; render(); return; }
+  S.section = 0; S.sectionItem = 0;
+  S.phase = 'section_intro'; render();
+}
+
+function startSection() {
+  S.phase = 'test'; S.sectionItem = 0;
+  render();
+  startSectionTimer(SECTIONS[S.section].time);
+}
+
+function selectAnswer(optIdx) {
+  if (S.advancing) return;
+  var globalIdx = SECTIONS[S.section].start + S.sectionItem;
+  S.responses[globalIdx] = optIdx;
+  // Briefly highlight then advance
+  var btns = document.querySelectorAll('.opt-btn');
+  btns.forEach(function(b, i) { b.className = 'opt-btn' + (i === optIdx ? ' picked' : ''); });
+  if (S.sectionItem < SECTIONS[S.section].count - 1) {
+    S.advancing = true;
+    setTimeout(function() { S.advancing = false; S.sectionItem++; render(); updateTimerUI(); }, 280);
+  } else {
+    S.advancing = true;
+    setTimeout(function() { S.advancing = false; advanceSection(); }, 330);
+  }
+}
+
+function advanceSection() {
+  stopTimer();
+  S.section++;
+  S.sectionItem = 0;
+  if (S.section >= SECTIONS.length) {
+    S.phase = 'confirm'; render();
+  } else {
+    S.phase = 'section_intro'; render();
+  }
+}
+
+function doSend() {
+  S.phase = 'sending'; render();
+  var content = buildEmail();
+  var fecha = new Date().toLocaleDateString('es-MX',{year:'numeric',month:'long',day:'numeric'});
+  emailjs.init(EJS_PK);
+  emailjs.send(EJS_SVC, EJS_TPL, {
+    nombre: S.name, curp: S.curp, fecha: fecha,
+    asunto: 'Evaluación Cognitiva Terman ILATACC — ' + S.name + ' — ' + fecha,
+    content: content
+  }).then(function() {
+    try { localStorage.setItem('ilatacc_ter_' + S.curp, 'done'); } catch(e) {}
+    S.phase = 'gracias'; render();
+  }).catch(function(e) {
+    document.getElementById('app').innerHTML = renderError('No fue posible enviar. (' + JSON.stringify(e) + ')');
+  });
+}
+
+function doNextApplicant() { S.prevPhase = S.phase; S.phase = 'pin'; render(); }
+function doReset() { doNextApplicant(); }
+
+function chkPin() {
+  var b = document.getElementById('btn-pin');
+  var i = document.getElementById('inp-pin');
+  if (b && i) b.disabled = !i.value.trim();
+}
+
+function doPin() {
+  var inp = document.getElementById('inp-pin');
+  if (!inp) return;
+  if (inp.value === EVAL_PIN) {
+    try { localStorage.removeItem('ilatacc_ter_' + S.curp); } catch(e) {}
+    stopTimer();
+    S = {phase:'intro',name:'',curp:'',section:0,sectionItem:0,responses:new Array(42).fill(null),advancing:false,prevPhase:'gracias'};
+    render();
+  } else {
+    var err = document.getElementById('pin-err');
+    if (err) err.textContent = 'Código incorrecto. Inténtalo de nuevo.';
+    inp.value = ''; inp.focus();
+  }
+}
+
+// ─── RENDER ────────────────────────────────────────────────────────────────
+function render() {
+  var app = document.getElementById('app');
+  if (S.phase === 'intro')           app.innerHTML = renderIntro();
+  else if (S.phase === 'section_intro') app.innerHTML = renderSectionIntro();
+  else if (S.phase === 'test')       { app.innerHTML = renderTest(); updateTimerUI(); }
+  else if (S.phase === 'confirm')    app.innerHTML = renderConfirm();
+  else if (S.phase === 'sending')    app.innerHTML = renderSending();
+  else if (S.phase === 'gracias')    app.innerHTML = renderGracias();
+  else if (S.phase === 'pin')        app.innerHTML = renderPinEntry();
+  else if (S.phase === 'yaenviada')  app.innerHTML = renderYaEnviada();
+}
+render();
+</script>
+</body>
+</html>
